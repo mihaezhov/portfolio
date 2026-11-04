@@ -6,6 +6,7 @@ body.dialog-is-open { overflow: hidden; }
 .sidebar { position: sticky; top: var(--page-space); min-height: calc(100dvh - 2 * var(--page-space)); display: flex; flex-direction: column; align-items: flex-start; }
 .bio { margin-top: 34px; max-width: 267px; }
 .bio h1 { margin-bottom: 3px; }
+.bio-role { white-space: nowrap; }
 .bio > p { margin-bottom: 20px; }
 .bio > p:last-of-type { margin-bottom: 0; }
 .sidebar-bottom { margin-top: auto; padding-top: 52px; width: 100%; max-width: 302px; }

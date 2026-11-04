@@ -6,7 +6,6 @@
   const dialog = document.querySelector('.project-dialog');
   const modalMedia = dialog.querySelector('.dialog-media');
   const videos = [...document.querySelectorAll('.project-media[data-src]')];
-  const motionButton = document.querySelector('.motion-toggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer = window.matchMedia('(pointer: coarse)');
   let motionEnabled = !reducedMotion.matches && !coarsePointer.matches && !navigator.connection?.saveData;
@@ -20,13 +19,10 @@
   function playVisible() {
     if (!motionEnabled || document.hidden || dialog.open || activeView === 'about') return;
     inView.forEach(video => {
+      if (video.dataset.userPaused === 'true') return;
       if (!video.src) video.src = video.dataset.src;
       video.play().catch(() => {});
     });
-  }
-  function updateMotionButton() {
-    motionButton.textContent = motionEnabled ? 'Pause motion' : 'Play motion';
-    motionButton.setAttribute('aria-pressed', String(!motionEnabled));
   }
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -37,16 +33,35 @@
       playVisible();
     }, { threshold: [0, .25] });
     videos.forEach(video => observer.observe(video));
-    motionButton.hidden = false;
-    updateMotionButton();
   }
-  motionButton.addEventListener('click', () => {
-    motionEnabled = !motionEnabled;
-    updateMotionButton();
-    motionEnabled ? playVisible() : pauseAll();
+  // Keep playback controls on the media, without adding a sidebar footer.
+  videos.forEach(video => {
+    const project = video.closest('.project');
+    const title = project.querySelector('h2').textContent;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'preview-control';
+    const updateControl = () => {
+      button.setAttribute('aria-label', `${video.paused ? 'Play' : 'Pause'} preview: ${title}`);
+      button.innerHTML = video.paused ? '<span aria-hidden="true">▶</span>' : '<span aria-hidden="true">Ⅱ</span>';
+    };
+    updateControl();
+    video.addEventListener('play', updateControl);
+    video.addEventListener('pause', updateControl);
+    button.addEventListener('click', () => {
+      if (video.paused) {
+        video.dataset.userPaused = 'false';
+        if (!video.src) video.src = video.dataset.src;
+        video.play().catch(() => {});
+      } else {
+        video.dataset.userPaused = 'true';
+        video.pause();
+      }
+    });
+    project.append(button);
   });
   reducedMotion.addEventListener('change', event => {
-    if (event.matches) { motionEnabled = false; pauseAll(); updateMotionButton(); }
+    if (event.matches) { motionEnabled = false; pauseAll(); }
   });
   document.addEventListener('visibilitychange', () => document.hidden ? pauseAll() : playVisible());
 

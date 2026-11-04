@@ -15,7 +15,7 @@ node --check js/projects.js
 git diff --check
 ```
 
-Before publishing, visually check Index, Work and About at desktop and mobile widths. Open a video and an image project; check Previous/Next, Escape, repeated opening and browser Back/Forward. Check the motion toggle and reduced-motion preference. No account or external scripts are required.
+Before publishing, visually check Index, Work and About at desktop and mobile widths. Open a video and an image project; check Previous/Next, Escape, repeated opening and browser Back/Forward. Check per-preview play/pause controls and the reduced-motion preference. No account or external scripts are required.
 
 ## Content and media
 
