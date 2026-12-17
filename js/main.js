@@ -89,7 +89,7 @@
     const project = projects[index];
     if (!project || (dialog.open && activeProject === index)) return;
     if (typeof dialog.showModal !== 'function') {
-      location.href = project.reel ? project.url : project.video ? `img/${project.video}.mp4` : `img/${project.images[0]}`;
+      location.href = project.video ? `img/${project.video}.mp4` : `img/${project.images[0]}`;
       return;
     }
     activeProject = index;
@@ -98,15 +98,7 @@
     document.getElementById('dialog-title').textContent = project.title;
     dialog.querySelector('.dialog-counter').textContent = `${String(index + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')} · ${project.category}`;
     dialog.querySelector('.dialog-description').textContent = project.description;
-    if (project.reel) {
-      const frame = document.createElement('iframe');
-      frame.className = 'dialog-reel';
-      frame.src = `https://www.instagram.com/reel/${encodeURIComponent(project.reel)}/embed/`;
-      frame.title = `${project.title} launch film on Instagram`;
-      frame.allow = 'encrypted-media; fullscreen; picture-in-picture';
-      frame.allowFullscreen = true;
-      modalMedia.append(frame);
-    } else if (project.video) {
+    if (project.video) {
       const video = document.createElement('video');
       video.controls = true;
       video.playsInline = true;
@@ -127,7 +119,6 @@
     }
     const visit = dialog.querySelector('.dialog-visit');
     visit.hidden = !project.url;
-    visit.textContent = project.reel ? 'Watch on Instagram ↗' : 'Visit project ↗';
     if (project.url) visit.href = project.url;
     else visit.removeAttribute('href');
     dialog.querySelector('.dialog-prev').disabled = index === 0;

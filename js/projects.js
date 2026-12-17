@@ -9,14 +9,6 @@ window.PORTFOLIO_PROJECTS = [
     "featured": true
   },
   {
-    "id": "meta-muse",
-    "title": "Meta Muse Video 2",
-    "category": "Higgsfield AI",
-    "description": "The official Higgsfield launch film for Meta’s Muse Video 2.",
-    "reel": "DhBoRZRigN_",
-    "url": "https://www.instagram.com/reel/DhBoRZRigN_/"
-  },
-  {
     "id": "after-effects",
     "title": "Supercomputer in After Effects",
     "category": "Higgsfield AI",
