@@ -48,3 +48,5 @@ img.project-media { object-fit: cover; }
 .project:hover .preview-control, .preview-control:focus-visible { opacity: 1; }
 .projects-section.is-list .preview-control { top: 28px; left: 8px; }
 @media (hover: none) { .preview-control { opacity: 1; } }
+
+.dialog-media .dialog-reel { display:block; width:min(100%, 520px); aspect-ratio: 4 / 5; min-height: 315px; border:0; border-radius:8px; justify-self:center; background:var(--surface); }
